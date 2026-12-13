@@ -1,6 +1,6 @@
 # WebLoom
 
-WebLoom 提供浏览器 TypeScript 与 Go 插件 Runtime，npm 发布版本为 0.7.0，Go 模块为 v0.6.2。浏览器侧管理真实的
+WebLoom 提供浏览器 TypeScript 与 Go 插件 Runtime，npm 发布版本为 0.7.1，Go 模块为 v0.6.2。浏览器侧管理真实的
 `window-main` 和 `shared-worker` JavaScript realm、插件运行单元、实例、依赖图、
 ResourceScope、权限租约、typed capability、服务桥和资源缓存；路由、存储、日志、
 国际化等产品能力由插件或下游应用注入。
@@ -247,4 +247,4 @@ Go 后台插件入口位于 [`go/`](go/)，使用方法见
 
 ## Go
 
-Go 模块为 `github.com/bsv8/WebLoom/go`，版本 `v0.6.2`（标签 `go/v0.6.2`）；npm 当前为 `webloom-framework@0.7.0`（0.7.0 源码重组为公开契约与内部实现两部分，并新增 `webloom` 生成命令；无 Go 改动，Go 停留在 v0.6.2）。通过 `go get github.com/bsv8/WebLoom/go@v0.6.2` 安装。支持进程内服务、RPC、依赖排序、调用取消和逆序关闭；按完整 Runtime 启停，尚不支持单插件热重启或 stream。
+Go 模块为 `github.com/bsv8/WebLoom/go`，版本 `v0.6.2`（标签 `go/v0.6.2`）；npm 当前为 `webloom-framework@0.7.1`（0.7.0 源码重组为公开契约与内部实现两部分，并新增 `webloom` 生成命令；无 Go 改动，Go 停留在 v0.6.2）。通过 `go get github.com/bsv8/WebLoom/go@v0.6.2` 安装。支持进程内服务、RPC、依赖排序、调用取消和逆序关闭；按完整 Runtime 启停，尚不支持单插件热重启或 stream。

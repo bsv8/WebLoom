@@ -1745,6 +1745,9 @@ export function createPluginHost(options: CreatePluginHostOptions = {}): PluginH
     unregister: async (pluginId) => {
       const record = records.get(pluginId);
       if (!record) return;
+      // finishStop 会为仍满足条件的单元安排重启。删除记录前先阻止该单元重建，
+      // 否则已注销的提供方会留下一个无法由 records 回收的新实例。
+      record.condition = "plugin unregistered";
       await runStopPlan(
         collectStopPlan(pluginId),
         (item) => (item.manifest.id === pluginId ? "plugin unregistered" : `dependency ${pluginId} unregistered`),

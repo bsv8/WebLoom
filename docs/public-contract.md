@@ -146,6 +146,14 @@ pnpm exec webloom check
 
 catalog.json 只记录可序列化契约。参数与返回值以 TypeScript 公开类型为准。更改公开契约后重新生成并审查差异。使用生产包时从项目的 pnpm 脚本调用检查，应用不能修改框架模板。
 
+## 已有宿主的受控装配
+
+已有宿主需要自己管理身份、启动时机、跨标签页连接和私有票据时，应用配置可选 `"target": "host"`。它沿用相同的插件清单、公开声明、依赖图和生成物比对。宿主内建的本地服务按运行环境显式列出，例如 `"hostCapabilities": { "window": [{ "kind": "local", "id": "i18n", "version": "1" }] }`。内建能力不得覆盖插件提供方。跨环境授权和私有票据由宿主负责，此目标不接受 `expose` 和 `privateWorker`。
+
+每个 internal 入口只默认导出一个工厂。Window 工厂无参数，Worker 工厂接收一个本插件的宿主输入对象。返回值包含 manifest 和 setup，建议由 `assemblePlugin` 创建。生成的 Window 模块导出 `createPlugins()`，Worker 模块导出 `createPlugins(inputs)`，inputs 按插件 ID 分组。只有生成器直接导入这些入口。工厂返回时核对公开单元、能力、依赖来源、可选性、权限及受限能力的对象身份。生成的数组被冻结，宿主将其交给本运行环境唯一的 Host。
+
+此目标信任宿主启动代码。检查范围包括插件间的 public 引用边界、公开模块载入图、实现入口、依赖和调用限制。插件可使用工作区包和同包共享模块。宿主提供的函数参数、共享模块内部及动态分发仍需产品侧审查。普通应用使用默认或 Vite 目标，由框架直接启动。
+
 ## React 与独立 ViewModel
 
 使用 webloom-framework/react 的 definePluginView 组合 useViewModel 与纯 View。通过 `bindReactView(preview, ctx.consumer, Component)` 对外提供组件，渲染使用提供方身份。组件内部声明交互，纯 View 只读取 vm。不同插件实例不复用草稿。
