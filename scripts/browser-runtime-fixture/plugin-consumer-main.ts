@@ -17,7 +17,7 @@ import {
   useWebLoomApp,
 } from "../../src/react.ts";
 import { createWindowApp, definePlugin, RESOURCE_REGISTRY, type PluginConsumer } from "../../src/index.ts";
-import { hostForWindowApp } from "../../src/runtime/windowRuntime.ts";
+import { hostForWindowApp } from "../../src/internal/runtime/windowRuntime.ts";
 import {
   Absent,
   Picker,

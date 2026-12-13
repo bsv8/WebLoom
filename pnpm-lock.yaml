@@ -7,6 +7,13 @@ settings:
 importers:
 
   .:
+    dependencies:
+      esbuild:
+        specifier: 0.27.7
+        version: 0.27.7
+      typescript:
+        specifier: 5.5.4
+        version: 5.5.4
     devDependencies:
       '@testing-library/react':
         specifier: 16.3.2
@@ -32,9 +39,6 @@ importers:
       tsup:
         specifier: 8.5.1
         version: 8.5.1(postcss@8.5.28)(typescript@5.5.4)
-      typescript:
-        specifier: 5.5.4
-        version: 5.5.4
       vite:
         specifier: 7.3.6
         version: 7.3.6
@@ -411,13 +415,6 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
-
-  '@napi-rs/lzma-linux-x64-gnu@1.5.1':
-    resolution: {integrity: sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ==}
-    engines: {node: ^22.20 || ^24.12 || >=25}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-android-arm-eabi@4.63.1':
     resolution: {integrity: sha512-UZ8sUxPTiHWYX9QNdJedb1kDZSpS1t/VPWBWGSgqHNi9w3Cu6IXvu2mzbhiTiPvtrqgTQJ+zqiAq2iPIPilpaQ==}
@@ -1468,9 +1465,6 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@napi-rs/lzma-linux-x64-gnu@1.5.1':
-    optional: true
-
   '@rollup/rollup-android-arm-eabi@4.63.1':
     optional: true
 
@@ -2030,7 +2024,6 @@ snapshots:
     dependencies:
       '@types/estree': 1.0.9
     optionalDependencies:
-      '@napi-rs/lzma-linux-x64-gnu': 1.5.1
       '@rollup/rollup-android-arm-eabi': 4.63.1
       '@rollup/rollup-android-arm64': 4.63.1
       '@rollup/rollup-darwin-arm64': 4.63.1

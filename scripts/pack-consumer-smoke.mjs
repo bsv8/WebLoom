@@ -27,6 +27,8 @@ const smokeRoot = mkdtempSync(join(tmpdir(), "webloom-pack-consumer-"));
 
 // 发布包只允许包含公共入口、声明、许可证、文档和 tsup 生成的共享文件。
 const allowedPackFiles = [
+  /^bin\/webloom\.mjs$/,
+  /^docs\/public-contract\.md$/,
   /^package\.json$/,
   /^LICENSE$/,
   /^README\.md$/,
@@ -42,6 +44,7 @@ const allowedPackFiles = [
   /^docs\/plugin-service-migration\.md$/,
 ];
 const requiredPackFiles = [
+  "bin/webloom.mjs", "docs/public-contract.md",
   "package.json",
   "LICENSE",
   "README.md",

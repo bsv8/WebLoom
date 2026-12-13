@@ -5,7 +5,7 @@
 
 import { definePlugin } from "../../src/index.ts";
 import { definePluginPackage, definePrivateCapability } from "../../src/advanced.ts";
-import type { PluginConsumer } from "../../src/contracts/consumer.ts";
+import type { PluginConsumer } from "../../src/public/consumer.ts";
 import { StorageFiles, StorageListAll, VaultBalance, VaultListAll } from "./plugin-package-contracts.ts";
 
 /** 假 Storage 后台数据。 */

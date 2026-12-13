@@ -1,6 +1,6 @@
 # WebLoom
 
-WebLoom 提供浏览器 TypeScript 与 Go 插件 Runtime，npm 发布版本为 0.6.3，Go 模块为 v0.6.2。浏览器侧管理真实的
+WebLoom 提供浏览器 TypeScript 与 Go 插件 Runtime，npm 发布版本为 0.7.0，Go 模块为 v0.6.2。浏览器侧管理真实的
 `window-main` 和 `shared-worker` JavaScript realm、插件运行单元、实例、依赖图、
 ResourceScope、权限租约、typed capability、服务桥和资源缓存；路由、存储、日志、
 国际化等产品能力由插件或下游应用注入。
@@ -19,6 +19,17 @@ WebLoom 是 ESM 单包，提供四个入口：
 - `webloom-framework/testing`：无产品语义的假 Host、假传输和测试辅助。
 
 React 是可选 peer dependency。只使用 `webloom-framework` 时不需要安装 React。
+
+## 应用接入
+
+应用与插件只维护声明和实现。中央入口由框架生成，不得手写装配回调。先阅读[公开契约、白名单与自动装配](docs/public-contract.md)。使用包含 webloom 命令的发行包，0.6.3 不包含该命令。
+
+```sh
+pnpm exec webloom generate
+pnpm exec webloom check
+```
+
+下文展示框架内部的运行时原语和测试装配方式。应用中由生成器调用这些原语。
 
 ## 插件服务模型：三个访问面
 
@@ -76,7 +87,7 @@ loader 不会泄露；资源上下文用 typed `capability(C)` 而不是字符�
 API 与行为变化见
 [`docs/plugin-service-migration.md`](docs/plugin-service-migration.md)。
 
-## 最小 Window Runtime
+## 底层示例 · Window Runtime
 
 ```ts
 import { defineCapability, createWindowApp, definePlugin } from "webloom-framework";
@@ -111,7 +122,7 @@ parser，调用参数与结果从契约对象自动推导。
 Implementation Registry 或调用 `host.register()`；静态 manifest 不包含 setup、parser
 或 transfer 函数。
 
-## SharedWorker Runtime
+## 底层示例 · SharedWorker Runtime
 
 Worker 入口只在 Worker realm 中装配插件：
 
@@ -236,4 +247,4 @@ Go 后台插件入口位于 [`go/`](go/)，使用方法见
 
 ## Go
 
-Go 模块为 `github.com/bsv8/WebLoom/go`，版本 `v0.6.2`（标签 `go/v0.6.2`）；npm 当前为 `webloom-framework@0.6.3`（0.6.3 相对 0.6.2 仅移除一处 TS 侧调试输出，无 Go 改动，Go 停留在 v0.6.2）。通过 `go get github.com/bsv8/WebLoom/go@v0.6.2` 安装。支持进程内服务、RPC、依赖排序、调用取消和逆序关闭；按完整 Runtime 启停，尚不支持单插件热重启或 stream。
+Go 模块为 `github.com/bsv8/WebLoom/go`，版本 `v0.6.2`（标签 `go/v0.6.2`）；npm 当前为 `webloom-framework@0.7.0`（0.7.0 源码重组为公开契约与内部实现两部分，并新增 `webloom` 生成命令；无 Go 改动，Go 停留在 v0.6.2）。通过 `go get github.com/bsv8/WebLoom/go@v0.6.2` 安装。支持进程内服务、RPC、依赖排序、调用取消和逆序关闭；按完整 Runtime 启停，尚不支持单插件热重启或 stream。

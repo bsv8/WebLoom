@@ -18,7 +18,7 @@ import {
   type BusinessPortStreamItem,
   type TransferMode,
 } from "./contracts.ts";
-import type { StreamSubscription } from "../../src/contracts/capability.ts";
+import type { StreamSubscription } from "../../src/public/capability.ts";
 
 declare global {
   interface Window {

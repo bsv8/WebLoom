@@ -5,20 +5,20 @@
       "kind": "local",
       "id": "webloom.resource.registry",
       "version": "1",
-      "module": "src/contracts/resource.ts",
+      "module": "src/public/resource.ts",
       "moduleFingerprint": "cc104ea6a919a0aa9a74cd075ed0468c61e0fd042a197a4e63839fc02759794f",
       "dependencyFingerprints": [
         {
-          "path": "src/contracts/capability.ts",
-          "fingerprint": "1e6ebdd7c4df19abf565202f1e884aa22fdf785485a2100a294d1788ee2fc889"
+          "path": "src/public/capability.ts",
+          "fingerprint": "5e00243852bf1a54b9dc59c7984cc7ac6e8cef8d4911ff15de358f689148527d"
         },
         {
-          "path": "src/contracts/lifecycle.ts",
-          "fingerprint": "90d10ab07372d4b06b5780fb4a606b52306193d58644d79a43d4a07223f9e4ca"
+          "path": "src/public/lifecycle.ts",
+          "fingerprint": "78d09a14f4a3346ca0942d4457ce983380bfe2fbc5349161d790621309e1b2e9"
         }
       ],
-      "contractTestVersion": "webloom-v4-contract-tests.7",
-      "auditEvidence": "Reviewed for the third PSM review round: webloom.resource.registry keeps kind/id/version 1, is still a local capability with no parser/transfer fields, and its wire DTO is unchanged. Reaching source change is src/contracts/capability.ts: CapabilityBridge gained an optional read-only remoteUnits() projection of the applied peer snapshot (units/instanceId/state), used only to decide whether a private caller's grant record is still live; RpcCallOptions.grantId remains a bounded caller ticket on existing call messages. Neither changes resource registration, resolution, owner semantics or the wire shape of this local contract."
+      "contractTestVersion": "webloom-v4-contract-tests.9",
+      "auditEvidence": "资源注册表迁入 src/public，resource.ts 内容指纹未变。目录快照类型从内部协议移至公开生命周期契约，绑定与消息类型字面量保持一致。新增 allow 只适用于 RPC 与流，不参与本地资源注册表的身份或行为。注册表仍是同一 local 契约，owner 解析、版本与传输形状不变。"
     }
   ]
 }

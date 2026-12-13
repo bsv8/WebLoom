@@ -13,9 +13,9 @@ import storageWorkerUrl from "./storage.worker.ts?sharedworker&url";
 import vaultWorkerUrl from "./vault.worker.ts?sharedworker&url";
 import { connectSharedWorker } from "../../src/index.ts";
 import { bindUnitSlot, bridgeForRuntimeHandle, implementationsForRuntime } from "../../src/advanced.ts";
-import { createPluginHost } from "../../src/host/createPluginHost.ts";
-import { createWindowAppFromHost } from "../../src/runtime/windowRuntime.ts";
-import { createRuntimeUnitImplementationRegistry } from "../../src/host/runtimeUnitImplementationRegistry.ts";
+import { createPluginHost } from "../../src/internal/host/createPluginHost.ts";
+import { createWindowAppFromHost } from "../../src/internal/runtime/windowRuntime.ts";
+import { createRuntimeUnitImplementationRegistry } from "../../src/internal/host/runtimeUnitImplementationRegistry.ts";
 import { StorageFiles, StorageListAll, VaultBalance, VaultListAll } from "./plugin-package-contracts.ts";
 import { consumerByUnit, outsiderPlugin, privateDenials, privateGrants, privateResolutionNotes, storagePackage, vaultPackage } from "./plugin-packages.ts";
 

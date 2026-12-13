@@ -24,7 +24,7 @@ const stringCapability = /\b(?:ctx|context|app|runtime|peer|host)\.(?:capability
 const untypedStringCapability = /\b(?:ctx|context|app|runtime|peer|host)\.(?:capability|optionalCapability|provide|handle)\s*\(\s*["'`]/;
 const oldGenericCall = /\.call\s*<[^>]+>\s*\(/;
 const intentionalTypecheckFixtures = new Set([
-  "src/contracts/capability.typecheck.ts",
+  "src/internal/authoring/capability.typecheck.ts",
 ]);
 // 插件服务模型迭代（PSM）删除的用户启停表面。这些 token 只能出现在历史文档和
 // 证明旧接口被拒绝的负面 fixture 里，正式源码与产物一律不允许残留。
@@ -41,8 +41,8 @@ const removedEnableDisableSurface = [
 ];
 // 负面 fixture 与回归测试需要引用被删除的符号，因此逐文件豁免，而不是整目录通配。
 const intentionalRemovedSurfaceFixtures = new Set([
-  "src/contracts/consumer.typecheck.ts",
-  "src/host/pluginLifecycle.test.ts",
+  "src/internal/authoring/consumer.typecheck.ts",
+  "src/internal/host/pluginLifecycle.test.ts",
 ]);
 
 /** 去掉注释与字符串字面量后再判断“旧接口是否重新出现”。 */
@@ -73,6 +73,7 @@ for (const directory of sourceFiles) {
   for (const path of await filesUnder(join(root, directory))) {
     const content = await readFile(path, "utf8");
     const relativePath = relative(root, path);
+    if (relativePath.startsWith("src/public/") && /(?:from\s*|import\s*\(?\s*)["']\.\.\//.test(content)) violations.push(`${relativePath} 公开契约不能反向引用实现`);
     for (const pattern of forbidden) if (pattern.test(content)) violations.push(`${relativePath} matches ${pattern}`);
     if (!intentionalTypecheckFixtures.has(relativePath)
       && (stringCapability.test(content) || untypedStringCapability.test(content))) violations.push(`${relativePath} contains a string capability call`);
@@ -89,7 +90,7 @@ for (const directory of sourceFiles) {
 
 const packageJson = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 // 当前双语言发布版本；插件服务模型的旧启停 API 由上面的边界规则拒绝。
-if (packageJson.version !== "0.6.3") violations.push(`packageJson version is ${packageJson.version}, expected 0.6.3`);
+if (packageJson.version !== "0.7.0") violations.push(`packageJson version is ${packageJson.version}, expected 0.7.0`);
 const exports = Object.keys(packageJson.exports ?? {});
 for (const entry of [".", "./advanced", "./react", "./testing"]) if (!exports.includes(entry)) violations.push(`package.json is missing export ${entry}`);
 for (const entry of exports) if (![".", "./advanced", "./react", "./testing"].includes(entry)) violations.push(`package.json exposes non-v4 entry ${entry}`);

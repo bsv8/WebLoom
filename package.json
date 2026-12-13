@@ -1,6 +1,6 @@
 {
   "name": "webloom-framework",
-  "version": "0.6.3",
+  "version": "0.7.0",
   "description": "通用前端插件生命周期框架",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -21,7 +21,8 @@
     "dist",
     "README.md",
     "LICENSE",
-    "docs"
+    "docs/*.md",
+    "bin"
   ],
   "exports": {
     ".": {
@@ -74,8 +75,14 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "tsup": "8.5.1",
-    "typescript": "5.5.4",
     "vite": "7.3.6",
     "vitest": "3.2.4"
+  },
+  "dependencies": {
+    "esbuild": "0.27.7",
+    "typescript": "5.5.4"
+  },
+  "bin": {
+    "webloom": "bin/webloom.mjs"
   }
 }

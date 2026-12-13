@@ -6,20 +6,20 @@ import { spawn } from "node:child_process";
 
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
 const sourceFiles = [
-  "src/transport/serviceBridge.ts",
-  "src/runtime/runtimeProtocol.ts",
+  "src/internal/transport/serviceBridge.ts",
+  "src/internal/runtime/runtimeProtocol.ts",
 ];
 
 const mutations = [
   {
     name: "cancel",
-    file: "src/transport/serviceBridge.ts",
+    file: "src/internal/transport/serviceBridge.ts",
     find: 'settleUnary(entry, frameworkError("request_cancelled", "dispose", contextFor(entry.capability, reference)));',
     replace: 'void frameworkError("request_cancelled", "dispose", contextFor(entry.capability, reference));',
   },
   {
     name: "deadline",
-    file: "src/transport/serviceBridge.ts",
+    file: "src/internal/transport/serviceBridge.ts",
     find: `entry.timer = setTimeout(() => {
         if (entry.settled) return;
         settleUnary(entry, frameworkError("call_timeout", "receive", contextFor(entry.capability, reference)));
@@ -29,13 +29,13 @@ const mutations = [
   },
   {
     name: "instance-filter",
-    file: "src/transport/serviceBridge.ts",
+    file: "src/internal/transport/serviceBridge.ts",
     find: 'if (!entry || entry.reference.serviceInstanceId !== message.serviceInstanceId) { ledger.closeUndelivered(); return; }',
     replace: 'if (!entry) { ledger.closeUndelivered(); return; }',
   },
   {
     name: "directory-validation",
-    file: "src/runtime/runtimeProtocol.ts",
+    file: "src/internal/runtime/runtimeProtocol.ts",
     // validateMessage 现在返回结构化结果而不是裸 boolean；消融目标是
     // “跳过快照校验”这一机制本身，替换后必须让对应测试失败。
     find: "if (value.type === RUNTIME_SNAPSHOT_TYPE) return { valid: validateSnapshot(value, limits) };",
@@ -43,7 +43,7 @@ const mutations = [
   },
   {
     name: "revoke",
-    file: "src/transport/serviceBridge.ts",
+    file: "src/internal/transport/serviceBridge.ts",
     find: "proxy.revoked = true;",
     replace: "proxy.revoked = false;",
   },
@@ -51,10 +51,10 @@ const mutations = [
 
 const testSource = `
 import { describe, expect, it } from "vitest";
-import { defineCapability } from "./src/contracts/capability.js";
-import { createCapabilityBridge } from "./src/transport/serviceBridge.js";
-import { createFakeRuntimeTransport } from "./src/testing/fakes.js";
-import { createRuntimeMessageCodec, RUNTIME_PROTOCOL_VERSION, RUNTIME_RESULT_TYPE, RUNTIME_SNAPSHOT_TYPE } from "./src/runtime/runtimeProtocol.js";
+import { defineCapability } from "./src/public/capability.js";
+import { createCapabilityBridge } from "./src/internal/transport/serviceBridge.js";
+import { createFakeRuntimeTransport } from "./src/internal/testing/fakes.js";
+import { createRuntimeMessageCodec, RUNTIME_PROTOCOL_VERSION, RUNTIME_RESULT_TYPE, RUNTIME_SNAPSHOT_TYPE } from "./src/internal/runtime/runtimeProtocol.js";
 
 const Echo = defineCapability({
   kind: "rpc",
